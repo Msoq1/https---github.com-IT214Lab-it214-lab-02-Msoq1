@@ -1,0 +1,110 @@
+name: Autograding Tests
+on:
+  - push
+  - workflow_dispatch
+  - repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: 'testLoyaltyCardID '
+      id: testloyaltycardid1
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'testLoyaltyCardID '
+        setup-command: 'mvn compile '
+        command: mvn -Dtest=LoyaltyCardTest#testLoyaltyCardID test
+        timeout: 10
+        max-score: 1
+    - name: testItemPrice
+      id: testitemprice
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: testItemPrice
+        setup-command: mvn compile
+        command: mvn -Dtest=ItemTest#testItemPrice test
+        timeout: 10
+        max-score: 1
+    - name: testAddCustomer
+      id: testaddcustomer
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: testAddCustomer
+        setup-command: mvn compile
+        command: " mvn -Dtest=CustomerTest#testAddCustomer test"
+        timeout: 10
+        max-score: 1
+    - name: testCustomerName
+      id: testcustomername
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: testCustomerName
+        setup-command: 'mvn compile '
+        command: mvn -Dtest=CustomerTest#testCustomerName test
+        timeout: 10
+        max-score: 1
+    - name: 'testCreditCardNumber '
+      id: testcreditcardnumber
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'testCreditCardNumber '
+        setup-command: mvn compile
+        command: mvn -Dtest=CreditCardTest#testCreditCardNumber test
+        timeout: 10
+        max-score: 1
+    - name: testLoyaltyCardID
+      id: testloyaltycardid
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: testLoyaltyCardID
+        setup-command: 'mvn compile '
+        command: mvn -Dtest=LoyaltyCardTest#testLoyaltyCardID test
+        timeout: 10
+        max-score: 1
+    - name: 'testLoyaltyCardCustomer '
+      id: testloyaltycardcustomer
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'testLoyaltyCardCustomer '
+        setup-command: 'mvn compile '
+        command: mvn -Dtest=LoyaltyCardTest#testLoyaltyCardCustomer test
+        timeout: 10
+        max-score: 1
+    - name: testLoyaltyCardCustomerAddPoints
+      id: testloyaltycardcustomeraddpoints
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: testLoyaltyCardCustomerAddPoints
+        setup-command: mvn compile
+        command: mvn -Dtest=LoyaltyCardTest#testLoyaltyCardCustomerAddPoints test
+        timeout: 10
+        max-score: 1
+    - name: 'testLoyaltyCardCustomerRedeemPoints '
+      id: testloyaltycardcustomerredeempoints
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: 'testLoyaltyCardCustomerRedeemPoints '
+        setup-command: 'mvn compile '
+        command: mvn -Dtest=LoyaltyCardTest#testLoyaltyCardCustomerRedeemPoints test
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TESTLOYALTYCARDID_RESULTS: "${{steps.testloyaltycardid.outputs.result}}"
+        TESTITEMPRICE_RESULTS: "${{steps.testitemprice.outputs.result}}"
+        TESTADDCUSTOMER_RESULTS: "${{steps.testaddcustomer.outputs.result}}"
+        TESTCUSTOMERNAME_RESULTS: "${{steps.testcustomername.outputs.result}}"
+        TESTCREDITCARDNUMBER_RESULTS: "${{steps.testcreditcardnumber.outputs.result}}"
+        TESTLOYALTYCARDCUSTOMER_RESULTS: "${{steps.testloyaltycardcustomer.outputs.result}}"
+        TESTLOYALTYCARDCUSTOMERADDPOINTS_RESULTS: "${{steps.testloyaltycardcustomeraddpoints.outputs.result}}"
+        TESTLOYALTYCARDCUSTOMERREDEEMPOINTS_RESULTS: "${{steps.testloyaltycardcustomerredeempoints.outputs.result}}"
+      with:
+        runners: testloyaltycardid,testitemprice,testaddcustomer,testcustomername,testcreditcardnumber,testloyaltycardid,testloyaltycardcustomer,testloyaltycardcustomeraddpoints,testloyaltycardcustomerredeempoints 
